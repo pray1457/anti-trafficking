@@ -1,0 +1,44 @@
+﻿@{
+    ViewBag.Title = "Mapping Hotspot";
+}
+
+<h1>Human trafficking hotspot map</h1>
+
+<select id="stateDropdown" class="form-control">
+    <option value="">-- Select a State --</option>
+    @if (ViewBag.States != null)
+    {
+        foreach (var state in (SelectList)ViewBag.States)
+        {
+            <option value="@state.Value">@state.Text</option>
+        }
+    }
+</select>
+
+<div id="statsDisplay" style="margin-top: 20px;">
+    <p><strong>Cases:</strong> <span id="knownCases">-</span></p>
+    <p><strong>Reported:</strong> <span id="reported">-</span></p>
+    <p><strong>Info:</strong> <span id="tips">-</span></p>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $('#stateDropdown').change(function () {
+            var stateId = $(this).val();
+            if (stateId) {
+                $.getJSON('/Mapping/GetStats', { stateId: stateId }, function (data) {
+                    $('#knownCases').text(data.knownCases);
+                    $('#reported').text(data.reported);
+                    $('#tips').text(data.tips);
+                });
+            } else {
+                $('#knownCases').text('-');
+                $('#reported').text('-');
+                $('#tips').text('-');
+            }
+        });
+    </script>
+    <a href="@Url.Action("UserTips", "Tips")" class="btn btn-info">See Tips</a>
+
+}

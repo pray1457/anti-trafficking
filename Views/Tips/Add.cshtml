@@ -1,0 +1,19 @@
+﻿@model HotspotAndTips.Models.UserTips
+
+<h1>Add Tip</h1>
+
+<form asp-action="Add" asp-controller="Tips" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>  <div class="form-group">
+        <label asp-for="StateId">State</label>
+        <select asp-for="StateId" class="form-control" asp-items="ViewBag.States"></select>
+        <span asp-validation-for="StateId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TipContent">Tip Content</label>
+        <textarea asp-for="TipContent" class="form-control"></textarea>
+        <span asp-validation-for="TipContent" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>

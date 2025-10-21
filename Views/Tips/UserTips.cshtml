@@ -1,0 +1,28 @@
+﻿@model IEnumerable<HotspotAndTips.Models.UserTips>
+
+<h1>User Tips</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>State</th>
+            <th>Tip</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var tip in Model)
+        {
+            <tr>
+                <td>@tip.State.Name</td> <!-- Displaying State Name -->
+                <td>@tip.TipContent</td> <!-- Displaying Tip Content -->
+                <td>
+                    <a href="@Url.Action("Edit", "Tips", new { id = tip.Id })" class="btn btn-primary">Edit</a>
+                    <a href="@Url.Action("Delete", "Tips", new { id = tip.Id })" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("Add", "Tips")" class="btn btn-success">Add Tip</a>
